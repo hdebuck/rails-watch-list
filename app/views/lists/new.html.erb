@@ -1,0 +1,8 @@
+<div class="container mt-5">
+  <h1>Create a new List</h1>
+<%= simple_form_for @list do |f| %>
+    <%= f.input :name %>
+    <%= f.submit "Create list", class: "btn btn-primary" %>
+  <% end %>
+  <div><%= link_to "back to lists", lists_path %></div>
+</div>

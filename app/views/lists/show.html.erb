@@ -1,0 +1,30 @@
+<div class="container mt-5">
+  <h1><%= @list.name %></h1>
+  <h3>Browse Movies</h3>
+  <div class="row row-cols-2 row-cols-md-4 g-3 mt-2">
+    <% @movies.each do |movie| %>
+      <div class="col">
+        <%= link_to movie_path(movie), class: "text-decoration-none text-dark" do %>
+          <div class="card h-100">
+            <%= image_tag movie.poster_url, class: "card-img-top" if movie.poster_url.present? %>
+            <div class="card-body d-flex justify-content-between align-items-end">
+              <strong><%= movie.title %></strong>
+              <span class="text-muted"><%= movie.rating %></span>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+  <div class="mt-5">
+    <h4>Add a movie</h4>
+    <%= simple_form_for @bookmark, url: list_bookmarks_path(@list) do |f| %>
+      <%= f.input :movie_id, as: :select, collection: @all_movies.map { |m| [m.title, m.id] }, label: "Movie" %>
+      <%= f.input :comment, label: "Comment" %>
+      <%= f.submit "Add to list", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+  <div class="mt-4">
+    <%= link_to "Back to lists", lists_path, class: "btn btn-secondary" %>
+  </div>
+</div>

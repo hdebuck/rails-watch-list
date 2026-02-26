@@ -1,0 +1,19 @@
+<div class="container mt-5">
+  <h1><%= @movie.title %></h1>
+  <p><%= @movie.overview %></p>
+  <p>Rating: <%= @movie.rating %></p>
+  <div class="text-center">
+    <%= image_tag @movie.poster_url, width: 300 if @movie.poster_url.present? %>
+  </div>
+  <div class="mt-4">
+    <h4>Add to a list</h4>
+    <%= simple_form_for @bookmark, url: movie_bookmarks_path(@movie) do |f| %>
+      <%= f.hidden_field :movie_id, value: @movie.id %>
+      <%= f.input :list_id, as: :select, collection: @lists.map { |l| [l.name, l.id] }, label: "List" %>
+      <%= f.input :comment, label: "Comment" %>
+      <%= f.submit "Bookmark", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+  <div><%= link_to "back to lists", lists_path %></div>
+</div>
+
